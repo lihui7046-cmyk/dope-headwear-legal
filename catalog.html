@@ -1427,6 +1427,24 @@
       line-height: 1.75;
       margin-bottom: 16px;
     }
+
+    /* Factory & Certificates Panel */
+    .fac-panel { display: none; margin-top: 8px; }
+    .fac-panel.show { display: block; }
+    .fac-hero { background: #171720; border: 1px solid rgba(242, 210, 107, 0.35); border-radius: 16px; padding: 18px 16px; margin-bottom: 14px; }
+    .fac-hero h2 { margin: 0 0 6px; font-size: 18px; color: #f6dc84; }
+    .fac-hero p { margin: 0 0 12px; font-size: 13px; color: #d6d6e2; line-height: 1.55; }
+    .fac-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .fac-stat { background: #20202b; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 8px; text-align: center; }
+    .fac-stat b { display: block; color: #f6dc84; font-size: 14px; margin-bottom: 2px; }
+    .fac-stat span { font-size: 11px; color: #c7c7d4; }
+    .fac-sec-title { font-size: 14px; font-weight: 800; color: #f6dc84; margin: 16px 0 10px; }
+    .fac-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .fac-card { background: #171720; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; overflow: hidden; cursor: pointer; }
+    .fac-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; display: block; background: #fff; }
+    .fac-cap { padding: 9px 10px; }
+    .fac-cap b { display: block; font-size: 12.5px; color: #fff; margin-bottom: 2px; }
+    .fac-cap span { font-size: 11px; color: #a7a7b8; }
   </style>
 
 </head>
@@ -1482,6 +1500,7 @@
 
         <button class="pill" data-cat="Bordado 3D">🧵 Bordado 3D</button>
         <button class="pill pill-oem" data-cat="OEM">✨ Tu Logo / OEM</button>
+        <button class="pill pill-oem" data-cat="Fabrica">🏭 Fábrica &amp; Certificados</button>
 
       </div>
 
@@ -1509,7 +1528,49 @@
 
   <main>
 
-        <div class="oem-panel" id="oemPanel">
+            <div class="fac-panel" id="facPanel">
+      <div class="fac-hero">
+        <h2>🏭 Fábrica Real Auditada Internacionalmente</h2>
+        <p>No somos intermediarios. Producimos directamente en fábrica auditada por Intertek, amfori BSCI y Sedex SMETA. Toca cualquier documento o foto para ampliar.</p>
+        <div class="fac-stats">
+          <div class="fac-stat"><b>86% SQP</b><span>Intertek Calidad</span></div>
+          <div class="fac-stat"><b>BSCI 2025</b><span>Auditoría Social</span></div>
+          <div class="fac-stat"><b>SMETA V7</b><span>Sedex Ética</span></div>
+        </div>
+      </div>
+      <div class="fac-sec-title">📜 Certificaciones Internacionales de Fábrica</div>
+      <div class="fac-grid">
+        <div class="fac-card" onclick="openDocZoom('./factory/cert-sqp.jpg','Intertek SQP · 86% Calidad','Auditoría internacional de calidad y procesos de producción')">
+          <img src="./factory/cert-sqp.jpg" alt="Intertek SQP 86%" loading="lazy">
+          <div class="fac-cap"><b>Intertek SQP (86%)</b><span>Calidad y Control · Ampliar</span></div>
+        </div>
+        <div class="fac-card" onclick="openDocZoom('./factory/cert-bsci.jpg','amfori BSCI 2025','Certificación internacional de auditoría social de fábrica')">
+          <img src="./factory/cert-bsci.jpg" alt="amfori BSCI 2025" loading="lazy">
+          <div class="fac-cap"><b>amfori BSCI 2025</b><span>Auditoría Social · Ampliar</span></div>
+        </div>
+        <div class="fac-card" onclick="openDocZoom('./factory/cert-smeta.jpg','SMETA Sedex V7','Reporte oficial Sedex Members Ethical Trade Audit')">
+          <img src="./factory/cert-smeta.jpg" alt="SMETA Sedex V7" loading="lazy">
+          <div class="fac-cap"><b>SMETA Sedex V7</b><span>Auditoría Ética · Ampliar</span></div>
+        </div>
+      </div>
+      <div class="fac-sec-title">🏗️ Fotos Reales de Líneas de Producción (Reporte Intertek)</div>
+      <div class="fac-grid">
+        <div class="fac-card" onclick="openDocZoom('./factory/fac-01.jpg','Línea de Bordado 3D y Costura','Máquinas bordadoras multicabezal, termosellado y costura industrial')">
+          <img src="./factory/fac-01.jpg" alt="Línea de Bordado 3D y Costura" loading="lazy">
+          <div class="fac-cap"><b>Bordado 3D y Costura</b><span>Taller real · Ampliar</span></div>
+        </div>
+        <div class="fac-card" onclick="openDocZoom('./factory/fac-02.jpg','Inspección de Tela y Corte','Control de materia prima, corte y almacén de telas')">
+          <img src="./factory/fac-02.jpg" alt="Inspección de Tela y Corte" loading="lazy">
+          <div class="fac-cap"><b>Tela, Corte e IQC</b><span>Control de insumos · Ampliar</span></div>
+        </div>
+        <div class="fac-card" onclick="openDocZoom('./factory/fac-03.jpg','Control Final y Exportación','Detector de agujas, planchado, control final y empaque de exportación')">
+          <img src="./factory/fac-03.jpg" alt="Control Final y Exportación" loading="lazy">
+          <div class="fac-cap"><b>Calidad y Exportación</b><span>Empaque DDP · Ampliar</span></div>
+        </div>
+      </div>
+      <a class="wa-cta" href="https://wa.me/8619918529480?text=Hola%2C%20vi%20las%20fotos%20de%20su%20f%C3%A1brica%20y%20certificados%20BSCI%2FSMETA%2FSQP.%20Quiero%20cotizar%20mayoreo%20DDP%20a%20M%C3%A9xico." target="_blank" rel="noopener noreferrer">📲 Hablar Directo con Fábrica por WhatsApp</a>
+    </div>
+    <div class="oem-panel" id="oemPanel">
       <h2>✨ Producción OEM · Crea Tu Propia Marca de Gorras</h2>
       <p>Si ya tienes tu marca o quieres lanzar tu propia línea streetwear en México, producimos directo en nuestra fábrica con acabados pesados y envío aéreo DDP todo incluido.</p>
       <div class="oem-grid">
@@ -1871,15 +1932,38 @@
 
 
       var oemPanelEl = document.getElementById("oemPanel");
+      var facPanelEl = document.getElementById("facPanel");
+      window.openDocZoom = function(src, title, desc) {
+        lbIndex = -1;
+        lbSku.textContent = title;
+        lbImg.src = src;
+        lbImg.alt = title;
+        lbTag.textContent = desc;
+        lbQuoteBtn.style.display = "none";
+        document.getElementById("lbPrev").style.display = "none";
+        document.getElementById("lbNext").style.display = "none";
+        lightboxEl.classList.add("open");
+        document.body.style.overflow = "hidden";
+      };
       function applyFilter() {
         if (activeCat === "OEM") {
           gridEl.innerHTML = "";
           emptyEl.classList.remove("show");
+          if (facPanelEl) facPanelEl.classList.remove("show");
           if (oemPanelEl) oemPanelEl.classList.add("show");
           countEl.textContent = "Servicio OEM";
           return;
         }
+        if (activeCat === "Fabrica") {
+          gridEl.innerHTML = "";
+          emptyEl.classList.remove("show");
+          if (oemPanelEl) oemPanelEl.classList.remove("show");
+          if (facPanelEl) facPanelEl.classList.add("show");
+          countEl.textContent = "Fábrica Auditada";
+          return;
+        }
         if (oemPanelEl) oemPanelEl.classList.remove("show");
+        if (facPanelEl) facPanelEl.classList.remove("show");
 
         var q = normalize(searchTerm.trim());
 
@@ -2005,7 +2089,7 @@
 
         lbTag.textContent = item.tag;
 
-        syncLightboxBtn(item.sku);
+        lbQuoteBtn.style.display = ""; document.getElementById("lbPrev").style.display = ""; document.getElementById("lbNext").style.display = ""; syncLightboxBtn(item.sku);
 
         lightboxEl.classList.add("open");
 
