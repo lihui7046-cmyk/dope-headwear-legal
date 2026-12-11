@@ -1449,6 +1449,65 @@
     .fac-cap { padding: 9px 10px; }
     .fac-cap b { display: block; font-size: 12.5px; color: #fff; margin-bottom: 2px; }
     .fac-cap span { font-size: 11px; color: #a7a7b8; }
+
+    /* Preview notice & More models CTA */
+    .preview-notice {
+      background: linear-gradient(135deg, rgba(212,175,55,0.12), rgba(23,23,32,0.95));
+      border: 1px solid rgba(212,175,55,0.38);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin: 4px 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      font-size: 12.5px;
+      color: #e6e6f0;
+      line-height: 1.45;
+    }
+    .preview-notice b { color: var(--gold-bright); }
+    .preview-notice-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(37,211,102,0.16);
+      border: 1px solid rgba(37,211,102,0.55);
+      color: #6ff29d;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .more-models-box {
+      margin-top: 22px;
+      background: linear-gradient(145deg, #181822, #121218);
+      border: 1px solid rgba(212,175,55,0.38);
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+    .more-models-box h3 {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      color: var(--gold-bright);
+    }
+    .more-models-box p {
+      margin: 0 0 14px;
+      font-size: 12.8px;
+      color: #d2d2de;
+      line-height: 1.55;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .more-models-box .wa-cta {
+      max-width: 420px;
+      margin: 0 auto;
+    }
   </style>
 
 </head>
@@ -1591,6 +1650,10 @@
       </div>
       <a class="wa-cta" href="https://wa.me/8619918529480?text=Hola%2C%20me%20interesa%20hacer%20gorras%20personalizadas%20con%20mi%20propio%20logo%20y%20etiqueta%20propia%20%28OEM%29%20con%20env%C3%ADo%20DDP%20a%20M%C3%A9xico." target="_blank" rel="noopener noreferrer">📲 Cotizar Mi Marca Propia (OEM) por WhatsApp</a>
     </div>
+    <div class="preview-notice" id="previewNotice">
+      <div><b>📌 Vista rápida de fábrica:</b> aquí mostramos solo una selección de modelos. Contamos con <b>+200 diseños disponibles</b> y nuevos lanzamientos cada semana.</div>
+      <a class="preview-notice-link" href="https://wa.me/8619918529480?text=Hola%2C%20vi%20la%20muestra%20de%20modelos%20en%20la%20web.%20Quiero%20recibir%20el%20cat%C3%A1logo%20completo%20(%2B200%20dise%C3%B1os)%20y%20precios%20de%20mayoreo%20DDP%20a%20M%C3%A9xico." target="_blank" rel="noopener noreferrer">📲 Pedir catálogo completo (+200) →</a>
+    </div>
     <div class="grid" id="catalogGrid"></div>
 
     <div class="empty" id="emptyState">
@@ -1602,6 +1665,12 @@
     </div>
 
 
+
+    <div class="more-models-box" id="moreModelsBox">
+      <h3>🔥 ¿Buscas más modelos? Tenemos +200 diseños en fábrica</h3>
+      <p>Esta página muestra únicamente una selección rápida de alta rotación. Escríbenos por WhatsApp y te enviamos el álbum completo (+200 gorras), nuevos modelos semanales y lista de precios DDP a México.</p>
+      <a class="wa-cta" href="https://wa.me/8619918529480?text=Hola%2C%20vi%20la%20muestra%20de%20modelos%20en%20la%20web.%20Quiero%20recibir%20el%20cat%C3%A1logo%20completo%20(%2B200%20dise%C3%B1os)%20y%20precios%20de%20mayoreo%20DDP%20a%20M%C3%A9xico." target="_blank" rel="noopener noreferrer">📲 Pedir Catálogo Completo (+200 Modelos) por WhatsApp</a>
+    </div>
 
     <footer>
 
@@ -1945,6 +2014,8 @@
 
       var oemPanelEl = document.getElementById("oemPanel");
       var facPanelEl = document.getElementById("facPanel");
+      var previewNoticeEl = document.getElementById("previewNotice");
+      var moreModelsBoxEl = document.getElementById("moreModelsBox");
       window.openDocZoom = function(src, title, desc) {
         lbIndex = -1;
         lbSku.textContent = title;
@@ -1963,6 +2034,8 @@
           emptyEl.classList.remove("show");
           if (facPanelEl) facPanelEl.classList.remove("show");
           if (oemPanelEl) oemPanelEl.classList.add("show");
+          if (previewNoticeEl) previewNoticeEl.style.display = "none";
+          if (moreModelsBoxEl) moreModelsBoxEl.style.display = "none";
           countEl.textContent = "Servicio OEM";
           return;
         }
@@ -1971,11 +2044,15 @@
           emptyEl.classList.remove("show");
           if (oemPanelEl) oemPanelEl.classList.remove("show");
           if (facPanelEl) facPanelEl.classList.add("show");
+          if (previewNoticeEl) previewNoticeEl.style.display = "none";
+          if (moreModelsBoxEl) moreModelsBoxEl.style.display = "none";
           countEl.textContent = "Fábrica Auditada";
           return;
         }
         if (oemPanelEl) oemPanelEl.classList.remove("show");
         if (facPanelEl) facPanelEl.classList.remove("show");
+        if (previewNoticeEl) previewNoticeEl.style.display = "";
+        if (moreModelsBoxEl) moreModelsBoxEl.style.display = "";
 
         var q = normalize(searchTerm.trim());
 
