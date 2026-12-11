@@ -22,6 +22,10 @@
 
   <meta property="og:image" content="https://lihui7046-cmyk.github.io/dope-headwear-legal/img/DH-001.jpg">
 
+  <link rel="preload" as="image" href="./img/DH-001.jpg">
+  <link rel="preload" as="image" href="./img/DH-002.jpg">
+  <link rel="preload" as="image" href="./img/DH-003.jpg">
+  <link rel="preload" as="image" href="./img/DH-004.jpg">
   <style>
 
     :root {
@@ -1541,30 +1545,30 @@
       <div class="fac-sec-title">📜 Certificaciones Internacionales de Fábrica</div>
       <div class="fac-grid">
         <div class="fac-card" onclick="openDocZoom('./factory/cert-sqp.jpg','Intertek SQP · 86% Calidad','Auditoría internacional de calidad y procesos de producción')">
-          <img src="./factory/cert-sqp.jpg" alt="Intertek SQP 86%" loading="lazy">
+          <img src="./factory/cert-sqp.jpg" alt="Intertek SQP 86%" decoding="async" onerror="window.__dhImgRetry(this)">
           <div class="fac-cap"><b>Intertek SQP (86%)</b><span>Calidad y Control · Ampliar</span></div>
         </div>
         <div class="fac-card" onclick="openDocZoom('./factory/cert-bsci.jpg','amfori BSCI 2025','Certificación internacional de auditoría social de fábrica')">
-          <img src="./factory/cert-bsci.jpg" alt="amfori BSCI 2025" loading="lazy">
+          <img src="./factory/cert-bsci.jpg" alt="amfori BSCI 2025" decoding="async" onerror="window.__dhImgRetry(this)">
           <div class="fac-cap"><b>amfori BSCI 2025</b><span>Auditoría Social · Ampliar</span></div>
         </div>
         <div class="fac-card" onclick="openDocZoom('./factory/cert-smeta.jpg','SMETA Sedex V7','Reporte oficial Sedex Members Ethical Trade Audit')">
-          <img src="./factory/cert-smeta.jpg" alt="SMETA Sedex V7" loading="lazy">
+          <img src="./factory/cert-smeta.jpg" alt="SMETA Sedex V7" decoding="async" onerror="window.__dhImgRetry(this)">
           <div class="fac-cap"><b>SMETA Sedex V7</b><span>Auditoría Ética · Ampliar</span></div>
         </div>
       </div>
       <div class="fac-sec-title">🏗️ Fotos Reales de Líneas de Producción (Reporte Intertek)</div>
       <div class="fac-grid">
         <div class="fac-card" onclick="openDocZoom('./factory/fac-01.jpg','Línea de Bordado 3D y Costura','Máquinas bordadoras multicabezal, termosellado y costura industrial')">
-          <img src="./factory/fac-01.jpg" alt="Línea de Bordado 3D y Costura" loading="lazy">
+          <img src="./factory/fac-01.jpg" alt="Línea de Bordado 3D y Costura" decoding="async" onerror="window.__dhImgRetry(this)">
           <div class="fac-cap"><b>Bordado 3D y Costura</b><span>Taller real · Ampliar</span></div>
         </div>
         <div class="fac-card" onclick="openDocZoom('./factory/fac-02.jpg','Inspección de Tela y Corte','Control de materia prima, corte y almacén de telas')">
-          <img src="./factory/fac-02.jpg" alt="Inspección de Tela y Corte" loading="lazy">
+          <img src="./factory/fac-02.jpg" alt="Inspección de Tela y Corte" decoding="async" onerror="window.__dhImgRetry(this)">
           <div class="fac-cap"><b>Tela, Corte e IQC</b><span>Control de insumos · Ampliar</span></div>
         </div>
         <div class="fac-card" onclick="openDocZoom('./factory/fac-03.jpg','Control Final y Exportación','Detector de agujas, planchado, control final y empaque de exportación')">
-          <img src="./factory/fac-03.jpg" alt="Control Final y Exportación" loading="lazy">
+          <img src="./factory/fac-03.jpg" alt="Control Final y Exportación" decoding="async" onerror="window.__dhImgRetry(this)">
           <div class="fac-cap"><b>Calidad y Exportación</b><span>Empaque DDP · Ampliar</span></div>
         </div>
       </div>
@@ -1687,6 +1691,14 @@
 
     (function () {
 
+      window.__dhImgRetry = function(el) {
+        var n = parseInt(el.getAttribute("data-retry") || "0", 10);
+        if (n >= 2) return;
+        el.setAttribute("data-retry", String(n + 1));
+        var base = el.getAttribute("data-src") || el.src.split("?")[0];
+        el.setAttribute("data-src", base);
+        setTimeout(function(){ el.src = base + "?r=" + (n + 1); }, 900 * (n + 1));
+      };
       var WA_PHONE = "8619918529480";
 
       var MAX_SELECT = 20;
@@ -2025,7 +2037,7 @@
 
             '<div class="img-wrap" data-idx="' + idx + '">' +
 
-              '<img src="' + item.img + '" alt="' + item.sku + ' ' + item.tag + '" loading="lazy" decoding="async" width="640" height="640">' +
+              '<img src="' + item.img + '" alt="' + item.sku + ' ' + item.tag + '" ' + (idx < 8 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" width="640" height="640" onerror="window.__dhImgRetry(this)">' +
 
               '<span class="selected-pill">✓ En lista</span>' +
 
